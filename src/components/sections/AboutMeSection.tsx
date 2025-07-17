@@ -41,7 +41,6 @@ export function AboutMeSection() {
             <Button size="lg" asChild variant="outline">
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 My Resume
-                <Download />
               </a>
             </Button>
           </div>
