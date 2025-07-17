@@ -22,10 +22,10 @@ function AnimatedNavLink({
   href: string;
   label: string;
   isActive: boolean;
-  onClick: () => void;
+  onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
   return (
-    <motion.a
+    <a
       href={href}
       onClick={onClick}
       className={cn(
@@ -43,7 +43,7 @@ function AnimatedNavLink({
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         />
       )}
-    </motion.a>
+    </a>
   );
 }
 
@@ -59,9 +59,12 @@ export function Header() {
       const sections = ['hero', ...navLinks.map((l) => l.href.substring(1))];
       let currentSection = 'hero';
 
+      // Use a larger offset for better section detection
+      const offset = window.innerHeight * 0.4;
+
       for (const sectionId of sections) {
         const sectionEl = document.getElementById(sectionId);
-        if (sectionEl && window.scrollY >= sectionEl.offsetTop - 100) {
+        if (sectionEl && window.scrollY >= sectionEl.offsetTop - offset) {
           currentSection = sectionId;
         }
       }
@@ -69,7 +72,7 @@ export function Header() {
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    handleScroll(); // Initial check
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -77,9 +80,16 @@ export function Header() {
     e.preventDefault();
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+        // Adjust scroll position to be slightly below the header
+        const headerOffset = 100;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+        });
     }
-    setActiveSection(sectionId);
     setMobileMenuOpen(false);
   };
 
@@ -104,7 +114,7 @@ export function Header() {
               href={link.href}
               label={link.label}
               isActive={activeSection === link.href.substring(1)}
-              onClick={(e) => handleNavLinkClick(e as any, link.href.substring(1))}
+              onClick={(e) => handleNavLinkClick(e, link.href.substring(1))}
             />
           ))}
         </nav>
