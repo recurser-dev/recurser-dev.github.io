@@ -211,10 +211,17 @@
     background-size: 200% auto;
   }
 
-  @keyframes rainbow-flow {
-    to {
-      background-position: 200% center;
-    }
+  .hover-fill-animation {
+    @apply relative overflow-hidden transition-colors duration-300;
+  }
+  .hover-fill-animation::before {
+    content: '';
+    @apply absolute inset-0 -z-10 bg-primary/20 transition-transform duration-300 ease-in-out;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .hover-fill-animation:hover::before {
+    transform: scaleX(1);
   }
 
   @property --angle {
