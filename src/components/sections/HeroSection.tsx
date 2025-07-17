@@ -99,7 +99,7 @@ export function HeroSection() {
             <div className="animated-border-button">
               <Button size="lg" variant="outline" asChild className="group">
                 <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-                  My Resume
+                  Download Resume
                   <Download className="transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
