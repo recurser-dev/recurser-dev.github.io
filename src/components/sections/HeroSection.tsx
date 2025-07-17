@@ -1,15 +1,18 @@
 
 'use client';
 
-import { useTypewriter } from '@/hooks/use-typewriter';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Download } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export function HeroSection() {
-  const greeting = useTypewriter("Hi, I'm Caleb 👋", 100);
-  const tagline = "I build sleek, modern, and professional applications.";
+  const greeting = "Hi, I'm Caleb 👋";
+  const tagline = 'I build sleek, modern, and professional applications.';
 
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleScrollTo = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
@@ -17,6 +20,30 @@ export function HeroSection() {
         behavior: 'smooth',
       });
     }
+  };
+
+  const sentenceVariants = {
+    hidden: { opacity: 1 },
+    visible: {
+      opacity: 1,
+      transition: {
+        delay: 0.5,
+        staggerChildren: 0.15,
+      },
+    },
+  };
+
+  const wordVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: 'spring',
+        damping: 12,
+        stiffness: 100,
+      },
+    },
   };
 
   return (
@@ -32,16 +59,32 @@ export function HeroSection() {
 
       <div className="container mx-auto px-4 z-10">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4 h-20 fade-in">
-            <span className="text-primary">{greeting}</span>
-          </h1>
+          <motion.h1
+            className="text-4xl md:text-6xl font-bold text-foreground mb-4 h-20"
+            variants={sentenceVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {greeting.split(' ').map((word, index) => (
+              <motion.span
+                key={`${word}-${index}`}
+                variants={wordVariants}
+                className="inline-block mr-3"
+              >
+                {word}
+              </motion.span>
+            ))}
+          </motion.h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 opacity-0 fade-in fade-in-delay-2">
             {tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-4 opacity-0 fade-in fade-in-delay-3">
             <div className="animated-border-button">
               <Button size="lg" asChild>
-                <a href="#projects" onClick={(e) => handleScrollTo(e, 'projects')}>
+                <a
+                  href="#projects"
+                  onClick={(e) => handleScrollTo(e, 'projects')}
+                >
                   View My Work
                   <ArrowRight className="transition-transform group-hover:translate-x-1" />
                 </a>
