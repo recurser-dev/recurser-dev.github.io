@@ -79,70 +79,73 @@ export function ProjectsGrid() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project: Project, index: number) => (
-            <Link key={project.slug} href={`/projects/${project.slug}`} passHref>
             <Card
+              key={project.slug}
               className="bg-card flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-2 h-full"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <CardHeader>
-                <div className="aspect-video relative overflow-hidden rounded-md">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={project.aiHint}
-                  />
-                </div>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <CardTitle className="text-xl mb-2">{project.title}</CardTitle>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-              <CardFooter className="flex justify-between items-center">
-                 <span className="text-sm text-primary font-semibold flex items-center gap-1">
-                    Read More <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                 </span>
+              <Link href={`/projects/${project.slug}`} passHref className="flex flex-col flex-grow">
+                <CardHeader>
+                  <div className="aspect-video relative overflow-hidden rounded-md">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      data-ai-hint={project.aiHint}
+                    />
+                  </div>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <CardTitle className="text-xl mb-2">{project.title}</CardTitle>
+                  <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="secondary">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <span className="text-sm text-primary font-semibold flex items-center gap-1">
+                      Read More <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </CardFooter>
+              </Link>
+              <CardFooter className="flex justify-end pt-0">
                 <div className="flex gap-1">
-                <Button variant="ghost" size="icon" asChild onClick={(e) => e.stopPropagation()}>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${project.title} GitHub`}
-                  >
-                    <Github />
-                  </a>
-                </Button>
-                {project.liveUrl && (
-                  <Button variant="ghost" size="icon" asChild onClick={(e) => e.stopPropagation()}>
+                  <Button variant="ghost" size="icon" asChild>
                     <a
-                      href={project.liveUrl}
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${project.title} live demo`}
+                      aria-label={`${project.title} GitHub`}
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      <ExternalLink />
+                      <Github />
                     </a>
                   </Button>
-                )}
+                  {project.liveUrl && (
+                    <Button variant="ghost" size="icon" asChild>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} live demo`}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <ExternalLink />
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </CardFooter>
             </Card>
-            </Link>
           ))}
         </div>
       </div>
     </section>
   );
-}
-
