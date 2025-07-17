@@ -2,27 +2,81 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Code } from 'lucide-react';
+import { Code, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+];
+
+function AnimatedNavLink({
+  href,
+  label,
+  isActive,
+  onClick,
+}: {
+  href: string;
+  label: string;
+  isActive: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <motion.a
+      href={href}
+      onClick={onClick}
+      className={cn(
+        'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
+        isActive
+          ? 'text-primary-foreground'
+          : 'text-muted-foreground hover:text-primary'
+      )}
+    >
+      {label}
+      {isActive && (
+        <motion.div
+          layoutId="active-nav-pill"
+          className="absolute inset-0 z-[-1] rounded-full bg-primary"
+          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+        />
+      )}
+    </motion.a>
+  );
+}
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      const sections = ['hero', ...navLinks.map((l) => l.href.substring(1))];
+      let currentSection = 'hero';
+
+      for (const sectionId of sections) {
+        const sectionEl = document.getElementById(sectionId);
+        if (sectionEl && window.scrollY >= sectionEl.offsetTop - 100) {
+          currentSection = sectionId;
+        }
+      }
+      setActiveSection(currentSection);
     };
+
     window.addEventListener('scroll', handleScroll);
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { href: '#about', label: 'About' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#contact', label: 'Contact' },
-  ];
+  const handleNavLinkClick = (sectionId: string) => {
+    setActiveSection(sectionId);
+    setMobileMenuOpen(false);
+  };
 
   return (
     <header
@@ -32,25 +86,65 @@ export function Header() {
       )}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <a href="#" className="flex items-center gap-2">
+        <a href="#hero" className="flex items-center gap-2">
           <Code className="h-8 w-8 text-primary" />
           <span className="text-xl font-bold text-foreground">DevCore</span>
         </a>
-        <nav className="hidden md:flex items-center gap-6">
+
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-2 p-1 rounded-full border border-border bg-card">
           {navLinks.map((link) => (
-            <a
+            <AnimatedNavLink
               key={link.href}
               href={link.href}
-              className="text-muted-foreground hover:text-primary transition-colors font-medium"
-            >
-              {link.label}
-            </a>
+              label={link.label}
+              isActive={activeSection === link.href.substring(1)}
+              onClick={() => handleNavLinkClick(link.href.substring(1))}
+            />
           ))}
         </nav>
-        <Button asChild>
-          <a href="/hire-me">Get in Touch</a>
-        </Button>
+
+        {/* Mobile Navigation Trigger */}
+        <div className="md:hidden">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-md text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-lg shadow-lg"
+          >
+            <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => handleNavLinkClick(link.href.substring(1))}
+                  className={cn(
+                    'text-lg text-center py-2 rounded-md transition-colors',
+                    activeSection === link.href.substring(1)
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground'
+                  )}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
