@@ -24,39 +24,28 @@ function AnimatedNavLink({
   isActive: boolean;
   onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
-    <a
-      href={href}
-      onClick={onClick}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className={cn(
-        'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
-        isActive
-          ? 'text-primary-foreground'
-          : 'text-muted-foreground hover:text-primary'
-      )}
-    >
-      {label}
-      {isHovered && !isActive && (
-        <motion.div
-          layoutId="hover-nav-pill"
-          className="absolute inset-0 z-[-1] rounded-full bg-primary/20"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 0.2 } }}
-          exit={{ opacity: 0, transition: { duration: 0.2 } }}
-        />
-      )}
-      {isActive && (
-        <motion.div
-          layoutId="active-nav-pill"
-          className="absolute inset-0 z-[-1] rounded-full bg-primary"
-          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        />
-      )}
-    </a>
+    <div className="animated-border-button">
+        <a
+          href={href}
+          onClick={onClick}
+          className={cn(
+            'relative flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors bg-card',
+            isActive
+              ? 'text-primary-foreground'
+              : 'text-muted-foreground hover:text-primary'
+          )}
+        >
+          {label}
+          {isActive && (
+            <motion.div
+              layoutId="active-nav-pill"
+              className="absolute inset-0 z-[-1] rounded-full bg-primary"
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            />
+          )}
+        </a>
+    </div>
   );
 }
 

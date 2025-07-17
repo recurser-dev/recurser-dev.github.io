@@ -151,7 +151,7 @@
   .fade-in-delay-3 { animation-delay: 0.6s; }
 
   .animated-border-button {
-    @apply relative p-[2px] overflow-hidden rounded-md;
+    @apply relative p-[2px] overflow-hidden rounded-full;
   }
 
   .animated-border-button::before {
@@ -174,7 +174,7 @@
   }
 
   .animated-border-button > :first-child {
-    @apply relative z-10 h-full w-full rounded-[calc(var(--radius)-2px)];
+    @apply relative z-10 h-full w-full;
   }
 
   @property --angle {
