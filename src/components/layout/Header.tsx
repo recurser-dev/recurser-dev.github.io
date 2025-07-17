@@ -73,7 +73,12 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavLinkClick = (sectionId: string) => {
+  const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    e.preventDefault();
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
     setActiveSection(sectionId);
     setMobileMenuOpen(false);
   };
@@ -86,7 +91,7 @@ export function Header() {
       )}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <a href="#hero" className="flex items-center gap-2">
+        <a href="#hero" onClick={(e) => handleNavLinkClick(e, 'hero')} className="flex items-center gap-2">
           <Code className="h-8 w-8 text-primary" />
           <span className="text-xl font-bold text-foreground">DevCore</span>
         </a>
@@ -99,7 +104,7 @@ export function Header() {
               href={link.href}
               label={link.label}
               isActive={activeSection === link.href.substring(1)}
-              onClick={() => handleNavLinkClick(link.href.substring(1))}
+              onClick={(e) => handleNavLinkClick(e as any, link.href.substring(1))}
             />
           ))}
         </nav>
@@ -130,7 +135,7 @@ export function Header() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => handleNavLinkClick(link.href.substring(1))}
+                  onClick={(e) => handleNavLinkClick(e, link.href.substring(1))}
                   className={cn(
                     'text-lg text-center py-2 rounded-md transition-colors',
                     activeSection === link.href.substring(1)
