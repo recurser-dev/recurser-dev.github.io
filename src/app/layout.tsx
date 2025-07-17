@@ -28,7 +28,13 @@ export default function RootLayout({
           rel="stylesheet"
         ></link>
       </head>
-      <body className={cn('font-body antialiased', 'scroll-smooth')}>
+      <body
+        className={cn(
+          'font-body antialiased',
+          'scroll-smooth',
+          'flex flex-col min-h-screen bg-background text-foreground'
+        )}
+      >
         {children}
         <Toaster />
       </body>
