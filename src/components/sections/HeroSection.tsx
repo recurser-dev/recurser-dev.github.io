@@ -2,7 +2,6 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export function HeroSection() {
@@ -100,7 +99,6 @@ export function HeroSection() {
               <Button size="lg" variant="outline" asChild className="group">
                 <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                   Download Resume
-                  <Download className="transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
             </div>
