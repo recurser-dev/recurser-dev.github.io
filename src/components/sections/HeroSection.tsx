@@ -66,7 +66,6 @@ export function HeroSection() {
     >
       <div className="absolute inset-0 -z-20 animated-grid" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-transparent" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background via-background/80 to-transparent" />
 
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-lg max-h-lg rounded-full bg-primary/20 blur-3xl glow" />
 
