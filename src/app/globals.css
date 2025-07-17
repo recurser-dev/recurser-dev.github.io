@@ -106,20 +106,27 @@
   }
 
   @keyframes glow-animation {
-    0%, 100% {
-      box-shadow: 0 0 20px 5px hsl(var(--primary) / 0.3), 0 0 50px 15px hsl(var(--accent) / 0.2);
+    0%,
+    100% {
+      box-shadow: 0 0 20px 5px hsl(var(--primary) / 0.3),
+        0 0 50px 15px hsl(var(--accent) / 0.2);
     }
     50% {
-      box-shadow: 0 0 30px 10px hsl(var(--primary) / 0.4), 0 0 70px 25px hsl(var(--accent) / 0.3);
+      box-shadow: 0 0 30px 10px hsl(var(--primary) / 0.4),
+        0 0 70px 25px hsl(var(--accent) / 0.3);
     }
   }
 
   .animated-grid {
     animation: move-grid 15s linear infinite;
-    background-image:
-      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-image: linear-gradient(
+        to right,
+        hsl(var(--primary) / 0.3) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, hsl(var(--accent) / 0.3) 1px, transparent 1px);
     background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, transparent, black 20%);
   }
 
   @keyframes move-grid {
@@ -146,9 +153,15 @@
     }
   }
 
-  .fade-in-delay-1 { animation-delay: 0.2s; }
-  .fade-in-delay-2 { animation-delay: 0.4s; }
-  .fade-in-delay-3 { animation-delay: 0.6s; }
+  .fade-in-delay-1 {
+    animation-delay: 0.2s;
+  }
+  .fade-in-delay-2 {
+    animation-delay: 0.4s;
+  }
+  .fade-in-delay-3 {
+    animation-delay: 0.6s;
+  }
 
   .animated-border-button {
     @apply relative p-[2px] overflow-hidden rounded-full;
@@ -176,19 +189,28 @@
   .animated-border-button > :first-child {
     @apply relative z-10 h-full w-full;
   }
-  
+
   .animated-rainbow-text {
     @apply bg-clip-text text-transparent bg-cover bg-center;
-    background-image: linear-gradient(90deg, hsl(var(--foreground)), hsl(var(--foreground)));
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--foreground)),
+      hsl(var(--foreground))
+    );
     transition: background-image 0.3s ease-in-out;
   }
 
   .animated-rainbow-text:hover {
-    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary)));
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--primary)),
+      hsl(var(--accent)),
+      hsl(var(--primary))
+    );
     animation: rainbow-flow 2s linear infinite;
     background-size: 200% auto;
   }
-  
+
   @keyframes rainbow-flow {
     to {
       background-position: 200% center;
