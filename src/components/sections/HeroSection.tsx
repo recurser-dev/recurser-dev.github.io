@@ -3,8 +3,7 @@
 
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Download, MoveRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { ArrowRight, Download } from 'lucide-react';
 
 export function HeroSection() {
   const greeting = useTypewriter("Hi, I'm Caleb 👋", 100);
@@ -30,16 +29,16 @@ export function HeroSection() {
             {tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-4 opacity-0 fade-in fade-in-delay-3">
-            <Button size="lg" asChild>
+            <Button size="lg" asChild className="group">
               <a href="#projects">
                 View My Work
-                <ArrowRight />
+                <ArrowRight className="transition-transform group-hover:translate-x-1" />
               </a>
             </Button>
-            <Button size="lg" variant="outline" asChild>
+            <Button size="lg" variant="outline" asChild className="group">
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 My Resume
-                <Download />
+                <Download className="transition-transform group-hover:translate-x-1" />
               </a>
             </Button>
           </div>
