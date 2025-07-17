@@ -136,11 +136,12 @@
   .fade-in-delay-3 { animation-delay: 0.6s; }
 
   .animated-border-button {
-    @apply relative overflow-hidden;
+    @apply relative p-[2px] overflow-hidden rounded-md;
   }
+
   .animated-border-button::before {
     content: '';
-    @apply absolute -top-1/2 -left-1/2 w-[200%] h-[200%];
+    @apply absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-no-repeat;
     background-image: conic-gradient(
       from var(--angle),
       transparent 25%,
@@ -152,11 +153,13 @@
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
   }
+
   .animated-border-button:hover::before {
     opacity: 1;
   }
-  .animated-border-button > * {
-    @apply relative z-10;
+
+  .animated-border-button > :first-child {
+    @apply relative z-10 h-full w-full rounded-[calc(var(--radius)-2px)];
   }
 
   @property --angle {

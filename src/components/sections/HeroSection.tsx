@@ -39,12 +39,14 @@ export function HeroSection() {
             {tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-4 opacity-0 fade-in fade-in-delay-3">
-            <Button size="lg" asChild className="animated-border-button">
-              <a href="#projects" onClick={(e) => handleScrollTo(e, 'projects')}>
-                View My Work
-                <ArrowRight />
-              </a>
-            </Button>
+            <div className="animated-border-button">
+              <Button size="lg" asChild>
+                <a href="#projects" onClick={(e) => handleScrollTo(e, 'projects')}>
+                  View My Work
+                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                </a>
+              </Button>
+            </div>
             <Button size="lg" variant="outline" asChild className="group">
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 My Resume
