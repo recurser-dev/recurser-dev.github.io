@@ -96,12 +96,14 @@ export function HeroSection() {
             {tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-4 opacity-0 fade-in fade-in-delay-3">
-            <Button size="lg" variant="outline" asChild className="group">
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-                My Resume
-                <Download className="transition-transform group-hover:translate-x-1" />
-              </a>
-            </Button>
+            <div className="animated-border-button">
+              <Button size="lg" variant="outline" asChild className="group w-full">
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                  My Resume
+                  <Download className="transition-transform group-hover:translate-x-1" />
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
