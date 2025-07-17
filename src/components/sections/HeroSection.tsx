@@ -9,6 +9,16 @@ export function HeroSection() {
   const greeting = useTypewriter("Hi, I'm Caleb 👋", 100);
   const tagline = "I build sleek, modern, and professional applications.";
 
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <section
       id="hero"
@@ -30,15 +40,15 @@ export function HeroSection() {
           </p>
           <div className="flex flex-wrap justify-center gap-4 opacity-0 fade-in fade-in-delay-3">
             <Button size="lg" asChild className="group">
-              <a href="#projects">
+              <a href="#projects" onClick={(e) => handleScrollTo(e, 'projects')}>
                 View My Work
-                <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="transition-transform group-hover:translate-x-2" />
               </a>
             </Button>
             <Button size="lg" variant="outline" asChild className="group">
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 My Resume
-                <Download className="transition-transform group-hover:translate-x-1" />
+                <Download className="transition-transform group-hover:translate-x-2" />
               </a>
             </Button>
           </div>
