@@ -140,8 +140,14 @@
   }
   .animated-border-button::before {
     content: '';
-    @apply absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-no-repeat;
-    background-image: conic-gradient(from var(--angle), transparent 25%, hsl(var(--primary)) 50%, transparent 75%);
+    @apply absolute -top-1/2 -left-1/2 w-[200%] h-[200%];
+    background-image: conic-gradient(
+      from var(--angle),
+      transparent 25%,
+      hsl(var(--primary)),
+      hsl(var(--accent)),
+      transparent 75%
+    );
     animation: rotate 4s linear infinite;
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
@@ -153,6 +159,12 @@
     @apply relative z-10;
   }
 
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
   @keyframes rotate {
     0% {
       --angle: 0deg;
@@ -161,5 +173,4 @@
       --angle: 360deg;
     }
   }
-
 }

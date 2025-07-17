@@ -39,10 +39,10 @@ export function HeroSection() {
             {tagline}
           </p>
           <div className="flex flex-wrap justify-center gap-4 opacity-0 fade-in fade-in-delay-3">
-            <Button size="lg" asChild className="group animated-border-button">
+            <Button size="lg" asChild className="animated-border-button">
               <a href="#projects" onClick={(e) => handleScrollTo(e, 'projects')}>
                 View My Work
-                <ArrowRight className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight />
               </a>
             </Button>
             <Button size="lg" variant="outline" asChild className="group">
