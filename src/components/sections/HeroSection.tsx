@@ -46,6 +46,19 @@ export function HeroSection() {
     },
   };
 
+  const floatingVariants = {
+    animate: (i: number) => ({
+      y: [0, -5, 0],
+      transition: {
+        delay: i * 0.1,
+        duration: 2.5,
+        repeat: Infinity,
+        repeatType: 'loop',
+        ease: 'easeInOut',
+      },
+    }),
+  };
+
   return (
     <section
       id="hero"
@@ -71,7 +84,14 @@ export function HeroSection() {
                 variants={wordVariants}
                 className="inline-block mr-3"
               >
-                {word}
+                <motion.span
+                  custom={index}
+                  animate="animate"
+                  variants={floatingVariants}
+                  className="inline-block"
+                >
+                  {word}
+                </motion.span>
               </motion.span>
             ))}
           </motion.h1>
