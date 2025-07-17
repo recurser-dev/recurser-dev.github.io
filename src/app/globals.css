@@ -99,6 +99,23 @@
     }
   }
 
+  .animated-grid {
+    animation: move-grid 15s linear infinite;
+    background-image:
+      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  @keyframes move-grid {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 40px 40px;
+    }
+  }
+
   .fade-in {
     animation: fade-in-animation 1s ease-in-out forwards;
   }
