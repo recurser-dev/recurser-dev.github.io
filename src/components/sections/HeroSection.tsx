@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export function HeroSection() {
@@ -65,7 +65,7 @@ export function HeroSection() {
       className="relative flex items-center justify-center min-h-screen text-center overflow-hidden"
     >
       <div className="absolute inset-0 -z-20 animated-grid" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/0 via-background/80 to-background" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/80 to-transparent" />
       
       <div className="container mx-auto px-4 z-10">
         <div className="max-w-3xl mx-auto">
@@ -97,7 +97,7 @@ export function HeroSection() {
           </p>
           <div className="flex flex-wrap justify-center gap-4 opacity-0 fade-in fade-in-delay-3">
             <div className="animated-border-button">
-              <Button size="lg" variant="outline" asChild className="group w-full">
+              <Button size="lg" variant="outline" asChild className="group">
                 <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                   My Resume
                   <Download className="transition-transform group-hover:translate-x-1" />
