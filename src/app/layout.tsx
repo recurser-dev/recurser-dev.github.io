@@ -27,7 +27,6 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         ></link>
-        <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js" async></script>
       </head>
       <body className={cn('font-body antialiased', 'scroll-smooth')}>
         {children}

@@ -18,6 +18,7 @@ export function Header() {
   }, []);
 
   const navLinks = [
+    { href: '#about', label: 'About' },
     { href: '#projects', label: 'Projects' },
     { href: '#skills', label: 'Skills' },
     { href: '#contact', label: 'Contact' },
@@ -47,7 +48,7 @@ export function Header() {
           ))}
         </nav>
         <Button asChild>
-          <a href="#contact">Get in Touch</a>
+          <a href="/hire-me">Get in Touch</a>
         </Button>
       </div>
     </header>

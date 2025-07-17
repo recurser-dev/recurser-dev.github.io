@@ -4,7 +4,7 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { ProjectsGrid } from '@/components/sections/ProjectsGrid';
 import { SkillsMatrix } from '@/components/sections/SkillsMatrix';
 import { ContactSection } from '@/components/sections/ContactSection';
-import { TechnicalShowcase } from '@/components/sections/TechnicalShowcase';
+import { AboutMeSection } from '@/components/sections/AboutMeSection';
 
 export default function Home() {
   return (
@@ -12,9 +12,9 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <HeroSection />
+        <AboutMeSection />
         <ProjectsGrid />
         <SkillsMatrix />
-        <TechnicalShowcase />
         <ContactSection />
       </main>
       <Footer />
