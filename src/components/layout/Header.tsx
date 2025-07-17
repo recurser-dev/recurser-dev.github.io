@@ -24,10 +24,14 @@ function AnimatedNavLink({
   isActive: boolean;
   onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
     <a
       href={href}
       onClick={onClick}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       className={cn(
         'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
         isActive
@@ -36,6 +40,15 @@ function AnimatedNavLink({
       )}
     >
       {label}
+      {isHovered && !isActive && (
+        <motion.div
+          layoutId="hover-nav-pill"
+          className="absolute inset-0 z-[-1] rounded-full bg-primary/20"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: 0.2 } }}
+          exit={{ opacity: 0, transition: { duration: 0.2 } }}
+        />
+      )}
       {isActive && (
         <motion.div
           layoutId="active-nav-pill"
@@ -59,7 +72,6 @@ export function Header() {
       const sections = ['hero', ...navLinks.map((l) => l.href.substring(1))];
       let currentSection = 'hero';
 
-      // Use a larger offset for better section detection
       const offset = window.innerHeight * 0.4;
 
       for (const sectionId of sections) {
@@ -80,7 +92,6 @@ export function Header() {
     e.preventDefault();
     const element = document.getElementById(sectionId);
     if (element) {
-        // Adjust scroll position to be slightly below the header
         const headerOffset = 100;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
@@ -106,7 +117,6 @@ export function Header() {
           <span className="text-xl font-bold text-foreground">DevCore</span>
         </a>
 
-        {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-2 p-1 rounded-full border border-border bg-card">
           {navLinks.map((link) => (
             <AnimatedNavLink
@@ -119,7 +129,6 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Mobile Navigation Trigger */}
         <div className="md:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -131,7 +140,6 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
