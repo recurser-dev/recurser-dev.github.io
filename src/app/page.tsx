@@ -4,7 +4,7 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { ProjectsGrid } from '@/components/sections/ProjectsGrid';
 import { SkillsMatrix } from '@/components/sections/SkillsMatrix';
 import { ContactSection } from '@/components/sections/ContactSection';
-import { ThemeGenerator } from '@/components/ai/ThemeGenerator';
+import { TechnicalShowcase } from '@/components/sections/TechnicalShowcase';
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
         <HeroSection />
         <ProjectsGrid />
         <SkillsMatrix />
-        <ThemeGenerator />
+        <TechnicalShowcase />
         <ContactSection />
       </main>
       <Footer />
