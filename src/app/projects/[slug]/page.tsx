@@ -1,5 +1,7 @@
 
-import { projects } from '@/content/data';
+'use client'
+
+import { projects, type BlogContent } from '@/content/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { useEffect, useState } from 'react';
 
 type ProjectPageProps = {
   params: {
@@ -39,6 +42,37 @@ function CodeSnippet({ code, lang }: { code: string, lang: string }) {
 export default function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = params;
   const project = projects.find((p) => p.slug === slug);
+  const [blogContent, setBlogContent] = useState<BlogContent[] | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (slug) {
+      import(`@/content/projects/${slug}`)
+        .then(module => {
+          setBlogContent(module.blogContent);
+        })
+        .catch(err => {
+          console.error("Failed to load project content", err);
+          // If content doesn't exist, we can leave blogContent as null
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }
+  }, [slug]);
+
+  if (loading) {
+    // Optional: Add a loading skeleton here
+    return (
+        <div className="bg-background min-h-screen">
+          <div className="container mx-auto px-4 py-12 md:py-20">
+             <div className="max-w-4xl mx-auto">
+                <p>Loading project details...</p>
+             </div>
+          </div>
+        </div>
+    );
+  }
 
   if (!project) {
     notFound();
@@ -101,34 +135,38 @@ export default function ProjectPage({ params }: ProjectPageProps) {
                     data-ai-hint={project.aiHint}
                 />
             </div>
-
-            <h2 className="text-3xl font-bold text-foreground mb-8 border-b border-border pb-2">Development Log</h2>
-
-            <div className="space-y-12">
-              {project.blogContent?.map((item, index) => {
-                if (item.type === 'paragraph') {
-                  return <p key={index} className="text-lg text-muted-foreground leading-relaxed">{item.content}</p>;
-                }
-                if (item.type === 'image') {
-                  return (
-                    <div key={index} className="my-6">
-                        <Image
-                            src={item.src}
-                            alt={item.alt}
-                            width={1200}
-                            height={675}
-                            className="rounded-lg object-cover border border-border"
-                        />
-                        {item.caption && <p className="text-center text-sm text-muted-foreground mt-2">{item.caption}</p>}
+            
+            {blogContent && blogContent.length > 0 && (
+                <>
+                    <h2 className="text-3xl font-bold text-foreground mb-8 border-b border-border pb-2">Development Log</h2>
+                    <div className="space-y-12">
+                    {blogContent.map((item, index) => {
+                        if (item.type === 'paragraph') {
+                        return <p key={index} className="text-lg text-muted-foreground leading-relaxed">{item.content}</p>;
+                        }
+                        if (item.type === 'image') {
+                        return (
+                            <div key={index} className="my-6">
+                                <Image
+                                    src={item.src}
+                                    alt={item.alt}
+                                    width={1200}
+                                    height={675}
+                                    className="rounded-lg object-cover border border-border"
+                                    data-ai-hint={item.aiHint}
+                                />
+                                {item.caption && <p className="text-center text-sm text-muted-foreground mt-2">{item.caption}</p>}
+                            </div>
+                        );
+                        }
+                        if (item.type === 'code') {
+                        return <CodeSnippet key={index} code={item.content} lang={item.lang} />;
+                        }
+                        return null;
+                    })}
                     </div>
-                  );
-                }
-                if (item.type === 'code') {
-                  return <CodeSnippet key={index} code={item.content} lang={item.lang} />;
-                }
-                return null;
-              })}
-            </div>
+                </>
+            )}
           </main>
         </div>
       </div>
