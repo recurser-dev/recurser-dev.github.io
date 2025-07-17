@@ -2,7 +2,8 @@
 'use client';
 import { useState, useMemo } from 'react';
 import Image from 'next/image';
-import { Github, ExternalLink, Filter } from 'lucide-react';
+import Link from 'next/link';
+import { Github, ExternalLink, Filter, ArrowRight } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -78,9 +79,9 @@ export function ProjectsGrid() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project: Project, index: number) => (
+            <Link key={project.slug} href={`/projects/${project.slug}`} passHref>
             <Card
-              key={project.title}
-              className="bg-card flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-2"
+              className="bg-card flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-2 h-full"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <CardHeader>
@@ -107,8 +108,12 @@ export function ProjectsGrid() {
                   ))}
                 </div>
               </CardContent>
-              <CardFooter className="flex justify-end gap-2">
-                <Button variant="ghost" size="icon" asChild>
+              <CardFooter className="flex justify-between items-center">
+                 <span className="text-sm text-primary font-semibold flex items-center gap-1">
+                    Read More <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                 </span>
+                <div className="flex gap-1">
+                <Button variant="ghost" size="icon" asChild onClick={(e) => e.stopPropagation()}>
                   <a
                     href={project.githubUrl}
                     target="_blank"
@@ -119,7 +124,7 @@ export function ProjectsGrid() {
                   </a>
                 </Button>
                 {project.liveUrl && (
-                  <Button variant="ghost" size="icon" asChild>
+                  <Button variant="ghost" size="icon" asChild onClick={(e) => e.stopPropagation()}>
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -130,11 +135,14 @@ export function ProjectsGrid() {
                     </a>
                   </Button>
                 )}
+                </div>
               </CardFooter>
             </Card>
+            </Link>
           ))}
         </div>
       </div>
     </section>
   );
 }
+
