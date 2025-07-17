@@ -7,27 +7,24 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 function AnimatedNavLink({
-  href,
   label,
   isActive,
   onClick,
 }: {
-  href: string;
   label: string;
   isActive: boolean;
-  onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
     <div className="animated-border-button">
-        <a
-          href={href}
+        <button
           onClick={onClick}
           className={cn(
             'relative flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors bg-card',
@@ -49,7 +46,7 @@ function AnimatedNavLink({
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
             />
           )}
-        </a>
+        </button>
     </div>
   );
 }
@@ -63,7 +60,7 @@ export function Header() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = ['hero', ...navLinks.map((l) => l.href.substring(1))];
+      const sections = ['hero', ...navLinks.map((l) => l.id)];
       let currentSection = 'hero';
 
       const offset = window.innerHeight * 0.4;
@@ -82,7 +79,7 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+  const handleNavLinkClick = (e: React.MouseEvent<HTMLElement>, sectionId: string) => {
     e.preventDefault();
     const element = document.getElementById(sectionId);
     if (element) {
@@ -106,19 +103,18 @@ export function Header() {
       )}
     >
       <div className="container mx-auto px-4 flex justify-between items-center">
-        <a href="#hero" onClick={(e) => handleNavLinkClick(e, 'hero')} className="flex items-center gap-2">
+        <button onClick={(e) => handleNavLinkClick(e, 'hero')} className="flex items-center gap-2">
           <Code className="h-8 w-8 text-primary" />
           <span className="text-xl font-bold text-foreground">DevCore</span>
-        </a>
+        </button>
 
         <nav className="hidden md:flex items-center gap-2 p-1 rounded-full border border-border bg-card">
           {navLinks.map((link) => (
             <AnimatedNavLink
-              key={link.href}
-              href={link.href}
+              key={link.id}
               label={link.label}
-              isActive={activeSection === link.href.substring(1)}
-              onClick={(e) => handleNavLinkClick(e, link.href.substring(1))}
+              isActive={activeSection === link.id}
+              onClick={(e) => handleNavLinkClick(e, link.id)}
             />
           ))}
         </nav>
@@ -144,19 +140,18 @@ export function Header() {
           >
             <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
               {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavLinkClick(e, link.href.substring(1))}
+                <button
+                  key={link.id}
+                  onClick={(e) => handleNavLinkClick(e, link.id)}
                   className={cn(
                     'text-lg text-center py-2 rounded-md transition-colors',
-                    activeSection === link.href.substring(1)
+                    activeSection === link.id
                       ? 'bg-primary text-primary-foreground'
                       : 'text-muted-foreground'
                   )}
                 >
                   {link.label}
-                </a>
+                </button>
               ))}
             </nav>
           </motion.div>
