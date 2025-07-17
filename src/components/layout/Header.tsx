@@ -33,10 +33,15 @@ function AnimatedNavLink({
             'relative flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium transition-colors bg-card',
             isActive
               ? 'text-primary-foreground'
-              : 'text-muted-foreground hover:text-primary'
+              : 'text-muted-foreground'
           )}
         >
-          {label}
+          <span className={cn(
+            'animated-rainbow-text',
+            !isActive && 'group-hover:text-primary'
+          )}>
+            {label}
+          </span>
           {isActive && (
             <motion.div
               layoutId="active-nav-pill"
