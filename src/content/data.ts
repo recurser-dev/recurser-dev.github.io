@@ -31,6 +31,7 @@ export interface Skill {
   icon: LucideIcon;
   description: string;
   category: 'Frontend' | 'Backend' | 'Databases' | 'DevOps' | 'AI';
+  proficiency: number; // 0-100
 }
 
 export const projects: Project[] = [
@@ -85,59 +86,69 @@ export const skills: Skill[] = [
     icon: Code,
     category: 'Frontend',
     description: 'Building modern, performant, and scalable web applications.',
+    proficiency: 95,
   },
   {
     name: 'TypeScript',
     icon: Code,
     category: 'Frontend',
     description: 'Enhancing code quality and maintainability with static types.',
+    proficiency: 90,
   },
   {
     name: 'Tailwind CSS',
     icon: LayoutPanelLeft,
     category: 'Frontend',
     description: 'Rapidly building custom user interfaces with a utility-first approach.',
+    proficiency: 88,
   },
   {
     name: 'Node.js & Express',
     icon: Server,
     category: 'Backend',
     description: 'Developing robust and efficient server-side applications and APIs.',
+    proficiency: 85,
   },
   {
     name: 'Python & FastAPI',
     icon: Server,
     category: 'Backend',
     description: 'Creating high-performance APIs with Python and modern tooling.',
+    proficiency: 82,
   },
   {
     name: 'PostgreSQL',
     icon: Database,
     category: 'Databases',
     description: 'Designing and managing complex relational database schemas.',
+    proficiency: 80,
   },
   {
     name: 'MongoDB',
     icon: Database,
     category: 'Databases',
     description: 'Working with flexible, NoSQL databases for modern applications.',
+    proficiency: 75,
   },
   {
     name: 'Docker & Kubernetes',
     icon: Cloud,
     category: 'DevOps',
     description: 'Containerizing applications and orchestrating deployments at scale.',
+    proficiency: 78,
   },
   {
     name: 'AWS & Serverless',
     icon: Cloud,
     category: 'DevOps',
     description: 'Leveraging cloud infrastructure and serverless architectures.',
+    proficiency: 73,
   },
   {
     name: 'GenAI & LangChain',
     icon: BrainCircuit,
     category: 'AI',
     description: 'Building applications with Large Language Models and AI frameworks.',
+    proficiency: 85,
   },
 ];

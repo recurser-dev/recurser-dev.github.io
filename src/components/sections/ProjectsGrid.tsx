@@ -1,8 +1,9 @@
 
 'use client';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import anime from 'animejs';
 import { Github, ExternalLink, Filter, ArrowRight } from 'lucide-react';
 import {
   Card,
@@ -81,19 +82,44 @@ export function ProjectsGrid() {
           {filteredProjects.map((project: Project, index: number) => (
             <Card
               key={project.slug}
-              className="bg-card flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-2 h-full"
+              className="group relative overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 h-full border border-border/20 hover:border-primary/40 bg-card/80 backdrop-blur-sm"
               style={{ animationDelay: `${index * 100}ms` }}
+              onMouseEnter={() => {
+                anime({
+                  targets: `[data-card="${project.slug}"] .card-glow`,
+                  opacity: [0, 1],
+                  scale: [0.8, 1],
+                  duration: 300,
+                  easing: 'easeOutQuart',
+                });
+              }}
+              onMouseLeave={() => {
+                anime({
+                  targets: `[data-card="${project.slug}"] .card-glow`,
+                  opacity: [1, 0],
+                  scale: [1, 0.8],
+                  duration: 300,
+                  easing: 'easeOutQuart',
+                });
+              }}
+              data-card={project.slug}
             >
-              <Link href={`/projects/${project.slug}`} passHref className="flex flex-col flex-grow">
-                <CardHeader>
-                  <div className="aspect-video relative overflow-hidden rounded-md">
+              {/* Spectacular glow effect */}
+              <div className="card-glow absolute inset-0 bg-gradient-to-br from-primary/20 via-purple-500/20 to-green-500/20 opacity-0 pointer-events-none" />
+              
+              <Link href={`/projects/${project.slug}`} passHref className="flex flex-col flex-grow relative z-10">
+                <CardHeader className="p-0">
+                  <div className="aspect-video relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <Image
                       src={project.image}
                       alt={project.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-1 filter group-hover:brightness-110 group-hover:contrast-105"
                       data-ai-hint={project.aiHint}
                     />
+                    {/* Animated border */}
+                    <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary/30 transition-all duration-300" />
                   </div>
                 </CardHeader>
                 <CardContent className="flex-grow">
@@ -102,8 +128,13 @@ export function ProjectsGrid() {
                     {project.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary">
+                    {project.tags.map((tag, tagIndex) => (
+                      <Badge 
+                        key={tag} 
+                        variant="secondary" 
+                        className="hover:bg-primary hover:text-primary-foreground transition-all duration-200 hover:scale-105 hover:shadow-md"
+                        style={{ animationDelay: `${tagIndex * 50}ms` }}
+                      >
                         {tag}
                       </Badge>
                     ))}
