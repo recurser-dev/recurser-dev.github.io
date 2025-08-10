@@ -8,6 +8,11 @@ export function useMouseEffects() {
   const followerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    // Only enable mouse effects on larger screens for performance
+    if (window.innerWidth < 768) return;
+    
+    // Check for reduced motion preference
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Create custom cursor and follower
     const cursor = document.createElement('div');
     cursor.className = 'fixed w-4 h-4 bg-primary rounded-full pointer-events-none z-[9999] mix-blend-difference transition-transform duration-100';
@@ -38,13 +43,14 @@ export function useMouseEffects() {
       const dx = mouseX - followerX;
       const dy = mouseY - followerY;
       
-      followerX += dx * 0.1;
-      followerY += dy * 0.1;
+      followerX += dx * 0.08; // Reduced from 0.1 for smoother motion
+      followerY += dy * 0.08;
       
       follower.style.left = `${followerX}px`;
       follower.style.top = `${followerY}px`;
       
-      requestAnimationFrame(updateFollower);
+      // Throttle the animation frame requests
+      setTimeout(() => requestAnimationFrame(updateFollower), 16); // ~60fps instead of unlimited
     };
 
     // Hover effects for interactive elements

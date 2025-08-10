@@ -6,7 +6,7 @@ import anime from 'animejs';
 export function PageLoader() {
   const [isLoading, setIsLoading] = useState(true);
   
-  // Predefined positions to avoid hydration mismatch
+  // Predefined positions to avoid hydration mismatch - reduced count for performance
   const particlePositions = [
     { left: 10, top: 20, delay: 0.5 },
     { left: 85, top: 15, delay: 1.2 },
@@ -15,19 +15,7 @@ export function PageLoader() {
     { left: 45, top: 30, delay: 0.3 },
     { left: 15, top: 55, delay: 1.8 },
     { left: 90, top: 45, delay: 0.7 },
-    { left: 35, top: 90, delay: 1.1 },
-    { left: 65, top: 25, delay: 0.9 },
-    { left: 50, top: 70, delay: 1.6 },
-    { left: 20, top: 40, delay: 0.4 },
-    { left: 80, top: 85, delay: 1.3 },
-    { left: 55, top: 10, delay: 0.6 },
-    { left: 30, top: 60, delay: 1.7 },
-    { left: 75, top: 35, delay: 1.0 },
-    { left: 40, top: 75, delay: 0.2 },
-    { left: 60, top: 50, delay: 1.4 },
-    { left: 25, top: 25, delay: 0.8 },
-    { left: 85, top: 70, delay: 1.9 },
-    { left: 45, top: 85, delay: 0.5 }
+    { left: 35, top: 90, delay: 1.1 }
   ];
 
   useEffect(() => {

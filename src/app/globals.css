@@ -280,20 +280,45 @@
     opacity: 1;
   }
 
+  /* Performance optimizations */
+  .will-change-transform {
+    will-change: transform;
+  }
+  
+  .will-change-auto {
+    will-change: auto;
+  }
+  
+  /* Reduced motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    
+    .floating-element-1,
+    .floating-element-2,
+    .floating-element-3,
+    .floating-element-4 {
+      animation: none !important;
+    }
+  }
+
   .floating-element-1 {
-    animation: float-1 6s ease-in-out infinite;
+    animation: float-1 8s ease-in-out infinite; /* Increased from 6s */
   }
   
   .floating-element-2 {
-    animation: float-2 8s ease-in-out infinite;
+    animation: float-2 10s ease-in-out infinite; /* Increased from 8s */
   }
   
   .floating-element-3 {
-    animation: float-3 7s ease-in-out infinite;
+    animation: float-3 9s ease-in-out infinite; /* Increased from 7s */
   }
   
   .floating-element-4 {
-    animation: float-4 5s ease-in-out infinite;
+    animation: float-4 7s ease-in-out infinite; /* Increased from 5s */
   }
 
   @keyframes float-1 {

@@ -15,63 +15,54 @@ export function FloatingParticles() {
     if (!containerRef.current || !isMounted) return;
 
     const container = containerRef.current;
-    const particleCount = 50;
+    const particleCount = 15; // Reduced from 50 to 15
     
-    // Create spectacular floating particles
+    // Create optimized floating particles
     for (let i = 0; i < particleCount; i++) {
       const particle = document.createElement('div');
-      particle.className = 'absolute pointer-events-none';
+      particle.className = 'absolute pointer-events-none will-change-transform';
       
-      // Random sizes and colors
-      const size = Math.random() * 8 + 2;
-      const colors = ['#3b82f6', '#8b5cf6', '#22c55e', '#f59e0b', '#ef4444'];
-      const color = colors[Math.floor(Math.random() * colors.length)];
+      // Predefined sizes and colors for better performance
+      const sizes = [3, 4, 5, 6];
+      const size = sizes[i % sizes.length];
+      const colors = ['#3b82f6', '#8b5cf6', '#22c55e'];
+      const color = colors[i % colors.length];
       
       particle.style.width = `${size}px`;
       particle.style.height = `${size}px`;
       particle.style.backgroundColor = color;
       particle.style.borderRadius = '50%';
-      particle.style.boxShadow = `0 0 ${size * 2}px ${color}40`;
-      particle.style.opacity = '0.6';
+      particle.style.boxShadow = `0 0 ${size}px ${color}40`;
+      particle.style.opacity = '0.4'; // Reduced opacity
       
-      // Random position
-      particle.style.left = `${Math.random() * 100}%`;
-      particle.style.top = `${Math.random() * 100}%`;
+      // Predefined positions
+      particle.style.left = `${(i * 7) % 100}%`;
+      particle.style.top = `${(i * 13) % 100}%`;
       
       container.appendChild(particle);
       
-      // Spectacular floating animation
+      // Simplified floating animation with less frequency
       anime({
         targets: particle,
         translateY: [
-          { value: -20, duration: 2000 },
-          { value: 20, duration: 2000 },
-          { value: -20, duration: 2000 }
+          { value: -15, duration: 3000 + (i * 200) },
+          { value: 15, duration: 3000 + (i * 200) },
+          { value: -15, duration: 3000 + (i * 200) }
         ],
         translateX: [
-          { value: -15, duration: 3000 },
-          { value: 15, duration: 3000 },
-          { value: -15, duration: 3000 }
+          { value: -10, duration: 4000 + (i * 300) },
+          { value: 10, duration: 4000 + (i * 300) },
+          { value: -10, duration: 4000 + (i * 300) }
         ],
         rotate: [0, 360],
         scale: [
-          { value: 0.8, duration: 1500 },
-          { value: 1.2, duration: 1500 },
-          { value: 0.8, duration: 1500 }
+          { value: 0.9, duration: 2500 },
+          { value: 1.1, duration: 2500 },
+          { value: 0.9, duration: 2500 }
         ],
-        opacity: [
-          { value: 0.3, duration: 2000 },
-          { value: 0.8, duration: 2000 },
-          { value: 0.3, duration: 2000 }
-        ],
-        boxShadow: [
-          `0 0 ${size * 2}px ${color}40`,
-          `0 0 ${size * 6}px ${color}80`,
-          `0 0 ${size * 2}px ${color}40`
-        ],
-        duration: 6000,
+        duration: 8000, // Slower animations
         loop: true,
-        delay: Math.random() * 3000,
+        delay: i * 400, // Staggered start
         easing: 'easeInOutSine',
       });
     }
